@@ -1,0 +1,53 @@
+{% extends 'store/base.html' %}
+{% block title %}Order #{{ order.id }} - ShopEase{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-bag-check"></i> Order #{{ order.id }}</h2>
+    <a href="{% url 'order_list' %}" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-arrow-left"></i> My Orders</a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-8">
+      <div class="card border-0 shadow-sm rounded-4 mb-3">
+        <div class="card-body">
+          <h6 class="fw-bold mb-3">Items Ordered</h6>
+          {% for item in order.items.all %}
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <div>
+              <span class="fw-semibold">{{ item.product.name }}</span>
+              <span class="text-muted ms-2">× {{ item.quantity }}</span>
+            </div>
+            <span class="fw-bold">₹{{ item.get_total }}</span>
+          </div>
+          {% endfor %}
+          <div class="d-flex justify-content-between fw-bold fs-5 mt-3">
+            <span>Total</span>
+            <span class="text-primary">₹{{ order.total_price }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 mb-3">
+        <div class="card-body">
+          <h6 class="fw-bold mb-3">Order Status</h6>
+          <span class="badge badge-{{ order.status }} rounded-pill px-3 py-2 fs-6">{{ order.get_status_display }}</span>
+          <hr>
+          <div class="text-muted small">Placed on: {{ order.created_at|date:"d M Y, h:i A" }}</div>
+        </div>
+      </div>
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+          <h6 class="fw-bold mb-3">Delivery Address</h6>
+          <div><strong>{{ order.full_name }}</strong></div>
+          <div>{{ order.address }}</div>
+          <div>{{ order.city }} - {{ order.pincode }}</div>
+          <div class="text-muted mt-2"><i class="bi bi-telephone"></i> {{ order.phone }}</div>
+          <div class="text-muted"><i class="bi bi-envelope"></i> {{ order.email }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
